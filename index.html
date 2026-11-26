@@ -89,7 +89,7 @@ try{const r=localStorage.getItem("wallet.v1");if(r)S=Object.assign(S,JSON.parse(
 const save=()=>{try{localStorage.setItem("wallet.v1",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString("ru-RU")+" "+S.cur;
-function parse(t){
+function parse(t){  t=t.replace(/(\d)[.,](?=\d{3}(?!\d))/g,"$1");
   const s=t.toLowerCase();
   const m=s.match(/(\d+(?:[\s\u00a0]\d{3})*(?:[.,]\d+)?)\s*(тысяч\S*|тыс\S*|к(?![а-яё]))?/);
   if(!m)return null;
